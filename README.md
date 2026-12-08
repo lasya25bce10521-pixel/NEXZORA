@@ -137,13 +137,23 @@ Open your browser and visit:
 
 http://127.0.0.1:5000
 
+
 ## 🗄️ Database
 
 NEXZORA uses Flask-SQLAlchemy for database operations.
 
 - SQLite is used for local development.
-- PostgreSQL is used for production deployment.
+- PostgreSQL is used for production deployment on Render.
 - User accounts, job listings, applications, and saved jobs are stored in the database.
+
+### Database Included in Submission
+
+A clean SQLite database is provided in:
+
+`submission_database/nexzora_submission.db`
+
+It contains the application database tables with no personal user records. The application automatically creates database tables when initialized.
+
 
 ## 🚀 Deployment
 
