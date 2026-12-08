@@ -1,7 +1,10 @@
 
+import os
+import hmac
+
 from flask import (
-    Blueprint, render_template, request,
-    redirect, url_for, flash, session
+    Blueprint, render_template, render_template_string,
+    request, redirect, url_for, flash, session
 )
 
 from werkzeug.security import (
@@ -48,12 +51,10 @@ def register():
             flash("An account with this email already exists.", "error")
             return redirect(url_for("auth.register"))
 
-        hashed_password = generate_password_hash(password)
-
         new_user = User(
             name=name,
             email=email,
-            password=hashed_password,
+            password=generate_password_hash(password),
             role=role,
             is_active=True
         )
@@ -104,6 +105,78 @@ def login():
         return redirect(url_for("auth.login"))
 
     return render_template("login.html")
+
+
+# =====================================
+# TEMPORARY PROTECTED ADMIN SETUP
+# =====================================
+
+@auth_bp.route("/temporary-admin-setup", methods=["GET", "POST"])
+def temporary_admin_setup():
+
+    setup_token = os.environ.get("ADMIN_SETUP_TOKEN")
+
+    if not setup_token:
+        return "Admin setup is disabled.", 404
+
+    if User.query.filter_by(role="admin").first():
+        return "An admin account already exists. Setup is closed.", 410
+
+    if request.method == "POST":
+
+        submitted_token = request.form.get("token", "")
+
+        if not hmac.compare_digest(submitted_token, setup_token):
+            return "Invalid setup token.", 403
+
+        name = request.form.get("name", "").strip()
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+
+        if not name or not email or len(password) < 12:
+            return (
+                "Enter all details. Password must be at least 12 characters.",
+                400
+            )
+
+        if User.query.filter_by(email=email).first():
+            return "This email already exists.", 409
+
+        admin = User(
+            name=name,
+            email=email,
+            password=generate_password_hash(password),
+            role="admin",
+            is_active=True
+        )
+
+        db.session.add(admin)
+        db.session.commit()
+
+        return (
+            "Admin account created successfully. "
+            "Remove the temporary setup route immediately."
+        )
+
+    return render_template_string("""
+        <h2>NEXZORA Admin Setup</h2>
+
+        <form method="POST">
+            <input name="token" type="password"
+                   placeholder="Setup token" required>
+
+            <input name="name"
+                   placeholder="Admin name" required>
+
+            <input name="email" type="email"
+                   placeholder="Admin email" required>
+
+            <input name="password" type="password"
+                   placeholder="Password (12+ characters)" required>
+
+            <button type="submit">Create Admin</button>
+        </form>
+    """)
 
 
 # =====================================
