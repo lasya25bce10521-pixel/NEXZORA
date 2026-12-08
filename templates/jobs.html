@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find Jobs | NEXZORA</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        /* FIND JOBS HERO */
+
+        .jobs-hero {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    max-width: 1150px;
+    margin: 25px auto 35px;
+    padding: 20px;
+       gap: 30px;
+            max-width: 1150px;
+            margin: 25px auto 35px;
+            padding: 20px;
+        }
+
+        .jobs-hero-content {
+            flex: 1;
+        }
+
+        .jobs-hero-content h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            margin: 12px 0;
+        }
+
+        .jobs-hero-content p {
+            line-height: 1.7;
+        }
+
+        .jobs-boy {
+            flex: 0 0 230px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .jobs-boy img {
+            width: 100%;
+            max-width: 230px;
+            height: auto;
+            object-fit: contain;
+            background: transparent;
+            animation: jobsBoyFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes jobsBoyFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .jobs-search-box {
+            max-width: 850px;
+            margin: 0 auto 45px;
+        }
+
+        .jobs-search-box form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .jobs-search-box input {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .jobs-search-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 650px) {
+            .jobs-hero {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .jobs-boy {
+                flex-basis: auto;
+            }
+
+            .jobs-boy img {
+                max-width: 170px;
+            }
+
+            .jobs-search-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sparkles"></div>
+
+<nav class="navbar">
+
+    <a href="/" class="logo">✦ NEXZORA</a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="{{ url_for('jobs.list_jobs') }}">Find Jobs</a>
+
+        {% if session.get('user_id') %}
+            <a href="{{ url_for('dashboard.index') }}">Dashboard</a>
+            <a href="{{ url_for('auth.logout') }}">Logout</a>
+        {% else %}
+            <a href="{{ url_for('auth.login') }}">Login</a>
+            <a href="{{ url_for('auth.register') }}">Register</a>
+        {% endif %}
+    </div>
+
+</nav>
+
+<main class="jobs-section">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- FIND JOBS HERO -->
+
+    <section class="jobs-hero">
+
+        <div class="jobs-hero-content">
+
+            <p class="section-tag">EXPLORE OPPORTUNITIES</p>
+
+            <h1>Find Your Dream Job</h1>
+
+            <p>
+                Discover exciting career opportunities,
+                explore new possibilities and find the
+                perfect role for your potential.
+            </p>
+
+        </div>
+
+        <div class="jobs-boy">
+
+            <img
+                src="{{ url_for('static', filename='images/boy.png') }}"
+                alt="Cute anime boy introducing job opportunities"
+            >
+
+        </div>
+
+    </section>
+
+
+    <!-- JOB SEARCH FILTERS -->
+
+    <div class="job-placeholder jobs-search-box">
+
+        <h2>Find the Right Opportunity ✨</h2>
+
+        <form action="{{ url_for('jobs.list_jobs') }}"
+              method="GET">
+
+            <label for="q">Job Title or Keyword</label>
+
+            <input
+                type="text"
+                id="q"
+                name="q"
+                value="{{ search }}"
+                placeholder="Example: Python Developer"
+            >
+
+            <label for="location">Location</label>
+
+            <input
+                type="text"
+                id="location"
+                name="location"
+                value="{{ location }}"
+                placeholder="Example: Bangalore"
+            >
+
+            <label for="company">Company</label>
+
+            <input
+                type="text"
+                id="company"
+                name="company"
+                value="{{ company }}"
+                placeholder="Example: Google"
+            >
+
+            <label for="category">Job Category</label>
+
+            <input
+                type="text"
+                id="category"
+                name="category"
+                value="{{ category }}"
+                placeholder="Example: IT"
+            >
+
+            <div class="jobs-search-actions">
+
+                <button type="submit" class="register-btn">
+                    Search Jobs →
+                </button>
+
+                <a href="{{ url_for('jobs.list_jobs') }}"
+                   class="login-btn">
+                    Clear Filters
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- JOB RESULTS -->
+
+    <div class="featured-jobs">
+
+        {% if jobs %}
+
+            {% for job in jobs %}
+
+                <div class="job-placeholder">
+
+                    <p class="section-tag">
+                        {{ job.job_type }}
+                    </p>
+
+                    <h2>{{ job.title }}</h2>
+
+                    <h3>{{ job.company }}</h3>
+
+                    <p>📍 {{ job.location }}</p>
+
+                    <p>Category: {{ job.category }}</p>
+
+                    <p>
+                        Salary:
+                        {{ job.salary or "Not specified" }}
+                    </p>
+
+                    <p>{{ job.description[:150] }}...</p>
+
+                    <div class="job-actions">
+
+                        <a href="{{ url_for('jobs.job_details', job_id=job.id) }}"
+                           class="register-btn">
+                            View Details →
+                        </a>
+
+                        {% if session.get('user_role') == 'job_seeker' %}
+
+                            <form
+                                action="{{ url_for('jobs.save_job', job_id=job.id) }}"
+                                method="POST"
+                            >
+
+                                <button type="submit" class="login-btn">
+                                    ♡ Save Job
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="job-placeholder">
+
+                <h2>No Jobs Found</h2>
+
+                <p>Try changing your search filters.</p>
+
+                <a href="{{ url_for('jobs.list_jobs') }}"
+                   class="register-btn">
+                    View All Jobs →
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</main>
+
+<footer class="footer">
+
+    <h2>✦ NEXZORA</h2>
+
+    <p>Your Potential. Your Future.</p>
+
+    <p>© 2026 NEXZORA. All rights reserved.</p>
+
+</footer>
+
+</body>
+</html>

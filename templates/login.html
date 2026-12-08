@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | NEXZORA</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .login-section {
+            min-height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 45px 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 950px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .login-welcome h1 {
+            font-size: clamp(34px, 5vw, 52px);
+            line-height: 1.2;
+            background: linear-gradient(90deg, #AD7AFF, #ED9DEB);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .login-welcome p {
+            color: #d2c0e9;
+            line-height: 1.8;
+        }
+
+        .login-art {
+            text-align: center;
+            font-size: 90px;
+            margin-bottom: 15px;
+            animation: loginFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes loginFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .login-card {
+            padding: 35px;
+            border-radius: 25px;
+            border: 1px solid rgba(217,185,255,0.35);
+            background: rgba(40,16,80,0.48);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 15px 45px rgba(70,20,130,0.2);
+        }
+
+        .login-card h2 {
+            color: #f1e6ff;
+            margin-bottom: 8px;
+        }
+
+        .login-card .subtitle {
+            color: #bda9d8;
+            margin-bottom: 25px;
+        }
+
+        .login-card label {
+            display: block;
+            color: #e5d2ff;
+            margin: 18px 0 9px;
+        }
+
+        .login-card input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(217,185,255,0.3);
+            background: rgba(20,8,45,0.55);
+            color: white;
+            font: inherit;
+            outline: none;
+        }
+
+        .login-card input:focus {
+            border-color: #c69aff;
+            box-shadow: 0 0 14px rgba(173,122,255,0.2);
+        }
+
+        .login-card input::placeholder {
+            color: #a997bd;
+        }
+
+        .login-card button {
+            width: 100%;
+            margin-top: 25px;
+            cursor: pointer;
+        }
+
+        .login-register {
+            text-align: center;
+            margin-top: 25px;
+            color: #d2c0e9;
+        }
+
+        .login-register a {
+            color: #d9b9ff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-register a:hover {
+            color: white;
+        }
+
+        @media(max-width: 700px) {
+            .login-container {
+                grid-template-columns: 1fr;
+                max-width: 450px;
+                gap: 15px;
+            }
+
+            .login-welcome {
+                text-align: center;
+            }
+
+            .login-art {
+                font-size: 65px;
+            }
+
+            .login-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sparkles"></div>
+
+<nav class="navbar">
+    <a href="/" class="logo">✦ NEXZORA</a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/jobs/">Find Jobs</a>
+        <a href="/#about">About</a>
+    </div>
+</nav>
+
+<main class="login-section">
+
+    <div class="login-container">
+
+        <div class="login-welcome">
+
+            <div class="login-art">✦</div>
+
+            <p class="section-tag">WELCOME BACK</p>
+
+            <h1>Your Future Starts Here.</h1>
+
+            <p>
+                Sign in to explore opportunities,
+                connect with employers and take
+                the next step in your career journey.
+            </p>
+
+        </div>
+
+        <div class="login-card">
+
+            <h2>Login to NEXZORA</h2>
+
+            <p class="subtitle">
+                Welcome back! Enter your details below.
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-messages">
+                        {% for category, message in messages %}
+                            <div class="flash-message {{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('auth.login') }}" method="POST">
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit" class="register-btn">
+                    Login →
+                </button>
+
+            </form>
+
+            <p class="login-register">
+                Don't have an account?
+                <a href="{{ url_for('auth.register') }}">
+                    Create Account
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    <h2>✦ NEXZORA</h2>
+    <p>Your Potential. Your Future.</p>
+    <p>© 2026 NEXZORA. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

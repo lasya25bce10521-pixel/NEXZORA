@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ job.title }} | NEXZORA</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .details-section {
+            max-width: 1050px;
+            margin: 55px auto;
+            padding: 20px;
+        }
+
+        .details-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .details-heading h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            background: linear-gradient(90deg, #FFFFFF, #D9B9FF, #ED9DEB);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+            margin: 15px 0;
+        }
+
+        .details-heading p {
+            color: #D9C7EE;
+        }
+
+        .details-card {
+            padding: 38px;
+            border: 1px solid rgba(217,185,255,0.35);
+            border-radius: 25px;
+            background: linear-gradient(
+                145deg,
+                rgba(65,30,105,0.65),
+                rgba(30,10,55,0.75)
+            );
+            backdrop-filter: blur(18px);
+            box-shadow: 0 15px 45px rgba(70,20,130,0.25);
+        }
+
+        .details-type {
+            display: inline-block;
+            padding: 8px 17px;
+            border-radius: 30px;
+            background: rgba(173,122,255,0.2);
+            border: 1px solid rgba(217,185,255,0.3);
+            color: #F0DFFF;
+            font-size: 13px;
+        }
+
+        .details-company {
+            font-size: 27px;
+            margin: 18px 0;
+            color: #FFFFFF;
+        }
+
+        .details-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .details-info span {
+            padding: 12px 17px;
+            border-radius: 12px;
+            background: rgba(173,122,255,0.15);
+            border: 1px solid rgba(217,185,255,0.2);
+            color: #F0E5FF;
+        }
+
+        .details-divider {
+            border: none;
+            border-top: 1px solid rgba(217,185,255,0.25);
+            margin: 30px 0;
+        }
+
+        .details-content h3 {
+            color: #E2C7FF;
+            margin: 25px 0 12px;
+        }
+
+        .details-content p {
+            color: #F0E5FF;
+            line-height: 1.9;
+            white-space: pre-line;
+        }
+
+        .apply-section {
+            margin-top: 40px;
+            padding: 28px;
+            border-radius: 20px;
+            background: rgba(173,122,255,0.13);
+            border: 1px solid rgba(217,185,255,0.28);
+        }
+
+        .apply-section h3 {
+            margin-top: 0;
+            color: #FFFFFF;
+        }
+
+        .apply-section > p {
+            color: #E0D0F5;
+            line-height: 1.7;
+        }
+
+        .apply-section label {
+            display: block;
+            margin: 20px 0 10px;
+            color: #F0DFFF;
+        }
+
+        .apply-section textarea {
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 140px;
+            padding: 16px;
+            border-radius: 13px;
+            border: 1px solid rgba(217,185,255,0.4);
+            background: #281050;
+            color: #FFFFFF;
+            -webkit-text-fill-color: #FFFFFF;
+            caret-color: #ED9DEB;
+            font: inherit;
+            resize: vertical;
+            outline: none;
+        }
+
+        .apply-section textarea:focus {
+            border-color: #C69AFF;
+            box-shadow: 0 0 18px rgba(173,122,255,0.25);
+        }
+
+        .apply-section textarea::placeholder {
+            color: #C7B1E0;
+            -webkit-text-fill-color: #C7B1E0;
+        }
+
+        .apply-section button {
+            margin-top: 18px;
+            cursor: pointer;
+        }
+
+        .details-back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #D9B9FF;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .details-back:hover {
+            color: #FFFFFF;
+            transform: translateX(-5px);
+        }
+
+        @media(max-width: 600px) {
+            .details-section {
+                padding: 12px;
+                margin: 30px auto;
+            }
+
+            .details-card {
+                padding: 22px;
+            }
+
+            .details-info {
+                flex-direction: column;
+            }
+
+            .apply-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">✦ NEXZORA</a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/jobs/">Find Jobs</a>
+        <a href="/#about">About</a>
+    </div>
+</nav>
+
+<main class="details-section">
+
+    <div class="details-heading">
+        <p class="section-tag">✦ EXPLORE YOUR NEXT OPPORTUNITY</p>
+        <h1>{{ job.title }}</h1>
+        <p>Your next career chapter could begin here.</p>
+    </div>
+
+    <div class="details-card">
+
+        <span class="details-type">
+            {{ job.job_type or "Job Opportunity" }}
+        </span>
+
+        <h2 class="details-company">{{ job.company }}</h2>
+
+        <div class="details-info">
+            <span>📍 {{ job.location or "Location not specified" }}</span>
+            <span>💰 {{ job.salary or "Salary not specified" }}</span>
+            <span>✦ {{ job.category or "General" }}</span>
+        </div>
+
+        <hr class="details-divider">
+
+        <div class="details-content">
+            <h3>✦ About This Opportunity</h3>
+            <p>{{ job.description or "No description available." }}</p>
+
+            <h3>✦ Requirements</h3>
+            <p>{{ job.requirements or "Requirements will be shared by the employer." }}</p>
+        </div>
+
+        <div class="apply-section">
+
+            <h3>Ready to take the next step?</h3>
+            <p>Introduce yourself to the employer and tell them why you're a great fit.</p>
+
+            <form action="{{ url_for('jobs.apply_job', job_id=job.id) }}"
+                  method="POST">
+
+                <label for="cover_letter">Cover Letter (Optional)</label>
+
+                <textarea
+                    id="cover_letter"
+                    name="cover_letter"
+                    rows="5"
+                    placeholder="Tell the employer why you are suitable for this opportunity..."
+                ></textarea>
+
+                <button type="submit" class="search-btn">
+                    Apply Now →
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+
+    <a href="/jobs/" class="details-back">← Back to Jobs</a>
+
+</main>
+
+<footer class="footer">
+    <h2>✦ NEXZORA</h2>
+    <p>Your Potential. Your Future.</p>
+    <p>© 2026 NEXZORA. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

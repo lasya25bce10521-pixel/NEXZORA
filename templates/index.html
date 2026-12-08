@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEXZORA | Your Potential. Your Future.</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Animated Cosmic Background -->
+    <div class="sparkles"></div>
+    <div class="cosmic-glow glow-one"></div>
+    <div class="cosmic-glow glow-two"></div>
+    <div class="cosmic-glow glow-three"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">✦</span> NEXZORA
+        </a>
+
+        <div class="nav-links">
+            <a href="/" class="active">Home</a>
+            <a href="/jobs/">Find Jobs</a>
+            <a href="#companies">Companies</a>
+            <a href="#about">About</a>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="{{ url_for('auth.login') }}" class="login-btn">
+                Login
+            </a>
+
+            <a href="{{ url_for('auth.register') }}" class="register-btn">
+                Get Started <span>↗</span>
+            </a>
+        </div>
+
+    </nav>
+
+
+    <!-- Hero Section -->
+    <main class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-tag">
+                <span class="tag-sparkle">✦</span>
+                YOUR NEXT OPPORTUNITY AWAITS
+            </div>
+
+            <h1>
+                Your next chapter
+                <span>starts here.</span>
+            </h1>
+
+            <p class="hero-description">
+                Discover exciting opportunities, connect with innovative
+                companies, and transform your ambitions into a career
+                you're proud of.
+            </p>
+
+            <!-- Functional Job Search -->
+            <form class="search-box" action="/jobs/" method="GET">
+
+                <div class="search-field">
+                    <span class="search-icon">⌕</span>
+                    <input
+                        type="text"
+                        name="q"
+                        placeholder="Job title, keyword or company">
+                </div>
+
+                <div class="search-divider"></div>
+
+                <div class="search-field">
+                    <span class="search-icon">⌖</span>
+                    <input
+                        type="text"
+                        name="location"
+                        placeholder="Location">
+                </div>
+
+                <button type="submit">
+                    Find Jobs <span>→</span>
+                </button>
+
+            </form>
+
+            <div class="popular-searches">
+                <strong>Popular searches</strong>
+                <a href="/jobs/?q=Software%20Developer">Software Developer</a>
+                <a href="/jobs/?q=Data%20Analyst">Data Analyst</a>
+                <a href="/jobs/?q=Internship">Internships</a>
+            </div>
+
+            <div class="hero-trust">
+                <div class="trust-avatars">
+                    <span>✦</span>
+                    <span>✧</span>
+                    <span>✦</span>
+                </div>
+
+                <p>
+                    <strong>Your future starts with one opportunity.</strong>
+                    <br>
+                    Find your next step with NEXZORA.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- NEXZORA Anime Homepage Illustration -->
+        <div class="hero-visual homepage-character">
+
+            <img
+                src="{{ url_for('static', filename='images/girl1.png') }}"
+                alt="Cute anime girl in the NEXZORA cosmic career universe"
+                class="homepage-hero-image"
+            >
+
+        </div>
+
+        <div class="hero-bottom-label">
+            <span></span>
+            EXPLORE YOUR POSSIBILITIES
+            <span></span>
+        </div>
+
+    </main>
+
+
+    <!-- Statistics -->
+    <section class="stats-section" id="about">
+
+        <div class="stats-heading">
+            <span class="section-tag">THE NEXZORA COMMUNITY</span>
+            <h2>Opportunities that move you forward.</h2>
+            <p>A world of possibilities, all in one place.</p>
+        </div>
+
+        <div class="stats">
+
+            <div class="stat-item">
+                <span class="stat-symbol">✧</span>
+                <h2>10K+</h2>
+                <p>Opportunities</p>
+            </div>
+
+            <div class="stat-item">
+                <span class="stat-symbol">♧</span>
+                <h2>5K+</h2>
+                <p>Job Seekers</p>
+            </div>
+
+            <div class="stat-item">
+                <span class="stat-symbol">◈</span>
+                <h2>500+</h2>
+                <p>Companies</p>
+            </div>
+
+            <div class="stat-item">
+                <span class="stat-symbol">✦</span>
+                <h2>1K+</h2>
+                <p>Successful Connections</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Featured Opportunities -->
+    <section class="featured-jobs" id="jobs">
+
+        <div class="section-heading">
+            <span class="section-tag">EXPLORE OPPORTUNITIES</span>
+
+            <h2>
+                Find the role.
+                <span>Become the future.</span>
+            </h2>
+
+            <p>
+                Whether you're starting out or taking the next big step,
+                your next opportunity is waiting.
+            </p>
+        </div>
+
+
+        <div class="opportunity-grid">
+
+            <div class="opportunity-feature-card">
+                <div class="feature-icon">⌘</div>
+                <span class="feature-label">TECHNOLOGY</span>
+                <h3>Build what's next.</h3>
+                <p>
+                    Explore software development, engineering
+                    and technology opportunities.
+                </p>
+                <a href="/jobs/?category=Technology">
+                    Explore jobs <span>↗</span>
+                </a>
+            </div>
+
+
+            <div class="opportunity-feature-card">
+                <div class="feature-icon">◈</div>
+                <span class="feature-label">DATA & ANALYTICS</span>
+                <h3>Turn ideas into insights.</h3>
+                <p>
+                    Discover opportunities in data analytics,
+                    business intelligence and AI.
+                </p>
+                <a href="/jobs/?q=Data">
+                    Explore jobs <span>↗</span>
+                </a>
+            </div>
+
+
+            <div class="opportunity-feature-card">
+                <div class="feature-icon">✧</div>
+                <span class="feature-label">INTERNSHIPS</span>
+                <h3>Start your journey.</h3>
+                <p>
+                    Find internships that help you learn,
+                    grow and gain real-world experience.
+                </p>
+                <a href="/jobs/?q=Internship">
+                    Explore jobs <span>↗</span>
+                </a>
+            </div>
+
+        </div>
+
+        <a href="/jobs/" class="all-jobs-btn">
+            Explore All Opportunities <span>→</span>
+        </a>
+
+    </section>
+
+
+    <!-- Companies Section -->
+    <section class="companies-section" id="companies">
+
+        <span class="section-tag">CONNECT WITH INDUSTRY</span>
+
+        <h2>
+            Where ambition meets
+            <span>opportunity.</span>
+        </h2>
+
+        <p>
+            Discover career possibilities across different industries
+            and find a workplace where you can grow.
+        </p>
+
+        <div class="company-categories">
+
+            <div class="company-category">
+                <span>⌘</span>
+                <strong>Technology</strong>
+            </div>
+
+            <div class="company-category">
+                <span>◈</span>
+                <strong>Startups</strong>
+            </div>
+
+            <div class="company-category">
+                <span>✧</span>
+                <strong>Analytics</strong>
+            </div>
+
+            <div class="company-category">
+                <span>◇</span>
+                <strong>Creative</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Call To Action -->
+    <section class="cta-section">
+
+        <div class="cta-decoration cta-star-one">✧</div>
+        <div class="cta-decoration cta-star-two">✦</div>
+
+        <span class="section-tag">YOUR FUTURE STARTS NOW</span>
+
+        <h2>
+            Don't just dream it.
+            <span>Discover it.</span>
+        </h2>
+
+        <p>
+            Take the first step towards your next opportunity.
+            Your journey deserves a great beginning.
+        </p>
+
+        <a href="{{ url_for('auth.register') }}" class="cta-button">
+            Begin Your Journey <span>→</span>
+        </a>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+                <a href="/" class="logo">
+                    <span class="logo-icon">✦</span> NEXZORA
+                </a>
+
+                <p>
+                    Your Potential. Your Future.
+                    <br>
+                    Discover possibilities. Create your future.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <strong>Explore</strong>
+                <a href="/">Home</a>
+                <a href="/jobs/">Find Jobs</a>
+                <a href="#companies">Companies</a>
+            </div>
+
+            <div class="footer-links">
+                <strong>Get Started</strong>
+                <a href="{{ url_for('auth.login') }}">Login</a>
+                <a href="{{ url_for('auth.register') }}">Create Account</a>
+                <a href="#about">About NEXZORA</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 NEXZORA. All rights reserved.</p>
+            <p>Made for your next big opportunity. <span>✦</span></p>
+        </div>
+
+    </footer>
+
+</body>
+</html>

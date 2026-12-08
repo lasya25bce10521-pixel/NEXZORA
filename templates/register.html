@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | NEXZORA</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .register-section {
+            min-height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 45px 20px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 950px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .register-welcome h1 {
+            font-size: clamp(34px, 5vw, 52px);
+            line-height: 1.2;
+            background: linear-gradient(90deg, #AD7AFF, #ED9DEB);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .register-welcome p {
+            color: #d2c0e9;
+            line-height: 1.8;
+        }
+
+        .register-art {
+            font-size: 85px;
+            text-align: center;
+            margin-bottom: 15px;
+            animation: registerFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes registerFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .register-card {
+            padding: 35px;
+            border-radius: 25px;
+            border: 1px solid rgba(217,185,255,0.35);
+            background: rgba(40,16,80,0.48);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 15px 45px rgba(70,20,130,0.2);
+        }
+
+        .register-card h2 {
+            color: #f1e6ff;
+            margin-bottom: 8px;
+        }
+
+        .register-card .subtitle {
+            color: #bda9d8;
+            margin-bottom: 22px;
+        }
+
+        .register-card label {
+            display: block;
+            color: #e5d2ff;
+            margin: 16px 0 9px;
+        }
+
+        .register-card input,
+        .register-card select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(217,185,255,0.3);
+            background: rgba(20,8,45,0.55);
+            color: white;
+            font: inherit;
+            outline: none;
+        }
+
+        .register-card select option {
+            background: #281050;
+            color: white;
+        }
+
+        .register-card input:focus,
+        .register-card select:focus {
+            border-color: #c69aff;
+            box-shadow: 0 0 14px rgba(173,122,255,0.2);
+        }
+
+        .register-card input::placeholder {
+            color: #a997bd;
+        }
+
+        .register-card button {
+            width: 100%;
+            margin-top: 25px;
+            cursor: pointer;
+        }
+
+        .register-login {
+            text-align: center;
+            margin-top: 25px;
+            color: #d2c0e9;
+        }
+
+        .register-login a {
+            color: #d9b9ff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .register-login a:hover {
+            color: white;
+        }
+
+        @media(max-width: 700px) {
+            .register-container {
+                grid-template-columns: 1fr;
+                max-width: 450px;
+                gap: 15px;
+            }
+
+            .register-welcome {
+                text-align: center;
+            }
+
+            .register-art {
+                font-size: 65px;
+            }
+
+            .register-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sparkles"></div>
+
+<nav class="navbar">
+    <a href="/" class="logo">✦ NEXZORA</a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/jobs/">Find Jobs</a>
+        <a href="/#about">About</a>
+    </div>
+</nav>
+
+<main class="register-section">
+
+    <div class="register-container">
+
+        <div class="register-welcome">
+
+            <div class="register-art">✦</div>
+
+            <p class="section-tag">JOIN NEXZORA</p>
+
+            <h1>Build Your Future With Us.</h1>
+
+            <p>
+                Create your account and become part
+                of a world filled with opportunities.
+                Your next career chapter starts here.
+            </p>
+
+        </div>
+
+        <div class="register-card">
+
+            <h2>Create Your Account</h2>
+
+            <p class="subtitle">
+                Fill in your details to get started.
+            </p>
+
+            <form action="{{ url_for('auth.register') }}" method="POST">
+
+                <label for="name">Full Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Minimum 8 characters"
+                    minlength="8"
+                    required
+                >
+
+                <label for="role">Choose Account Type</label>
+
+                <select id="role" name="role" required>
+                    <option value="">Select your role</option>
+                    <option value="job_seeker">Job Seeker</option>
+                    <option value="employer">Employer</option>
+                </select>
+
+                <button type="submit" class="register-btn">
+                    Create Account →
+                </button>
+
+            </form>
+
+            <p class="register-login">
+                Already have an account?
+                <a href="{{ url_for('auth.login') }}">
+                    Login here
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    <h2>✦ NEXZORA</h2>
+    <p>Your Potential. Your Future.</p>
+    <p>© 2026 NEXZORA. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

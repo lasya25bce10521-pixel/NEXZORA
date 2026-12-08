@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Seeker Dashboard | NEXZORA</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .seeker-dashboard {
+            max-width: 1200px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .seeker-hero {
+            padding: 35px;
+            border-radius: 25px;
+            background: linear-gradient(
+                120deg,
+                rgba(129,56,232,0.28),
+                rgba(237,157,235,0.12)
+            );
+            border: 1px solid rgba(217,185,255,0.3);
+            margin-bottom: 35px;
+        }
+
+        .seeker-hero h1 {
+            font-size: clamp(30px, 5vw, 45px);
+            margin: 12px 0;
+            background: linear-gradient(90deg, #AD7AFF, #ED9DEB);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .seeker-hero p {
+            color: #d2c0e9;
+            line-height: 1.8;
+        }
+
+        .seeker-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .seeker-card {
+            padding: 27px;
+            border-radius: 22px;
+            border: 1px solid rgba(217,185,255,0.3);
+            background: rgba(40,16,80,0.46);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 12px 35px rgba(70,20,130,0.14);
+            transition: transform 0.3s, box-shadow 0.3s;
+            min-width: 0;
+        }
+
+        .seeker-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 17px 40px rgba(129,56,232,0.22);
+        }
+
+        .seeker-card h2 {
+            color: #e9d5ff;
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+
+        .seeker-card > p {
+            color: #c9b7df;
+            line-height: 1.7;
+        }
+
+        .application-card {
+            padding: 18px;
+            margin-top: 18px;
+            border-radius: 16px;
+            background: rgba(173,122,255,0.10);
+            border: 1px solid rgba(217,185,255,0.2);
+        }
+
+        .application-card h3 {
+            color: #f1e6ff;
+            margin-top: 0;
+        }
+
+        .application-card p {
+            color: #d2c0e9;
+            line-height: 1.6;
+        }
+
+        .application-card a {
+            display: inline-block;
+            margin: 8px 5px 8px 0;
+        }
+
+        .application-card form {
+            margin-top: 8px;
+        }
+
+        .status-label {
+            display: inline-block;
+            padding: 6px 13px;
+            border-radius: 20px;
+            background: rgba(173,122,255,0.2);
+            color: #e9d5ff;
+            font-size: 13px;
+        }
+
+        .profile-details {
+            line-height: 2;
+            color: #e0d3f2;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-picture {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #bd91ff;
+            box-shadow: 0 0 20px rgba(173,122,255,0.3);
+            margin: 10px 0 20px;
+        }
+
+        .empty-message {
+            color: #bda9d8;
+            padding: 15px 0;
+        }
+
+        .seeker-card .register-btn,
+        .seeker-card .login-btn {
+            display: inline-block;
+            margin-top: 12px;
+        }
+
+        @media(max-width: 750px) {
+            .seeker-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .seeker-hero {
+                padding: 25px;
+                text-align: center;
+            }
+
+            .seeker-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sparkles"></div>
+
+<nav class="navbar">
+    <a href="/" class="logo">✦ NEXZORA</a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="{{ url_for('jobs.list_jobs') }}">Find Jobs</a>
+        <a href="{{ url_for('profile.edit_profile') }}">My Profile</a>
+        <a href="{{ url_for('auth.logout') }}">Logout</a>
+    </div>
+</nav>
+
+<main class="seeker-dashboard">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- WELCOME HERO -->
+
+    <section class="seeker-hero">
+
+        <p class="section-tag">✦ JOB SEEKER PORTAL</p>
+
+        <h1>Welcome, {{ user.name }}!</h1>
+
+        <p>
+            Your next career opportunity starts here.
+            Explore new possibilities and take the next
+            step towards your dream career.
+        </p>
+
+        <a href="{{ url_for('jobs.list_jobs') }}"
+           class="register-btn">
+            Explore Opportunities →
+        </a>
+
+    </section>
+
+
+    <!-- DASHBOARD CARDS -->
+
+    <div class="seeker-grid">
+
+        <!-- EXPLORE JOBS -->
+
+        <section class="seeker-card">
+
+            <h2>✧ Explore Opportunities</h2>
+
+            <p>
+                Discover jobs and internships that match
+                your skills and interests.
+            </p>
+
+            <a href="{{ url_for('jobs.list_jobs') }}"
+               class="register-btn">
+                Find Jobs →
+            </a>
+
+        </section>
+
+
+        <!-- SAVED JOBS -->
+
+        <section class="seeker-card">
+
+            <h2>♡ My Saved Jobs</h2>
+
+            <p>Keep track of opportunities you are interested in.</p>
+
+            {% if saved_jobs %}
+
+                {% for saved in saved_jobs %}
+
+                    <div class="application-card">
+
+                        <h3>{{ saved.job.title }}</h3>
+
+                        <p>{{ saved.job.company }}</p>
+
+                        <p>📍 {{ saved.job.location }}</p>
+
+                        <p>
+                            Salary:
+                            {{ saved.job.salary or "Not specified" }}
+                        </p>
+
+                        <a href="{{ url_for('jobs.job_details', job_id=saved.job.id) }}"
+                           class="register-btn">
+                            View Job →
+                        </a>
+
+                        <form action="{{ url_for('jobs.save_job', job_id=saved.job.id) }}"
+                              method="POST">
+
+                            <button type="submit" class="login-btn">
+                                Remove Saved Job
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="empty-message">
+                    You haven't saved any jobs yet.
+                </p>
+
+                <a href="{{ url_for('jobs.list_jobs') }}"
+                   class="register-btn">
+                    Explore Jobs →
+                </a>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- MY APPLICATIONS -->
+
+        <section class="seeker-card">
+
+            <h2>✉ My Applications</h2>
+
+            <p>Track the progress of your job applications.</p>
+
+            {% if applications %}
+
+                {% for application in applications %}
+
+                    <div class="application-card">
+
+                        <h3>{{ application.job.title }}</h3>
+
+                        <p>{{ application.job.company }}</p>
+
+                        <p>📍 {{ application.job.location }}</p>
+
+                        <p>
+                            Applied on:
+                            {{ application.applied_at.strftime('%d %b %Y') }}
+                        </p>
+
+                        <p>
+                            Status:
+                            <span class="status-label">
+                                {{ application.status }}
+                            </span>
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="empty-message">
+                    You haven't applied for any jobs yet.
+                </p>
+
+                <a href="{{ url_for('jobs.list_jobs') }}"
+                   class="register-btn">
+                    Browse Jobs →
+                </a>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- MY PROFILE -->
+
+        <section class="seeker-card">
+
+            <h2>♧ My Profile</h2>
+
+            {% if user.profile_image %}
+
+                <img
+                    src="{{ url_for('static', filename=user.profile_image) }}"
+                    alt="Profile Picture"
+                    class="profile-picture"
+                >
+
+            {% endif %}
+
+            <div class="profile-details">
+
+                <p><strong>Name:</strong> {{ user.name }}</p>
+
+                <p><strong>Email:</strong> {{ user.email }}</p>
+
+                <p>
+                    <strong>Phone:</strong>
+                    {{ user.phone or "Not added" }}
+                </p>
+
+                <p>
+                    <strong>Location:</strong>
+                    {{ user.location or "Not added" }}
+                </p>
+
+                <p><strong>Account:</strong> Job Seeker</p>
+
+            </div>
+
+            {% if user.resume %}
+
+                <p>
+                    <a href="{{ url_for('static', filename=user.resume) }}"
+                       target="_blank">
+                        View My Resume →
+                    </a>
+                </p>
+
+            {% endif %}
+
+            <a href="{{ url_for('profile.edit_profile') }}"
+               class="register-btn">
+                Edit My Profile →
+            </a>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    <h2>✦ NEXZORA</h2>
+    <p>Your Potential. Your Future.</p>
+    <p>© 2026 NEXZORA. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

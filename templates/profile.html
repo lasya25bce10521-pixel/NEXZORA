@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | NEXZORA</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .profile-page {
+            max-width: 1050px;
+            margin: 55px auto 90px;
+            padding: 0 22px;
+            color: #F7EFFF;
+        }
+
+        .profile-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .profile-heading .section-tag {
+            color: #ED9DEB;
+            letter-spacing: 3px;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .profile-heading h1 {
+            color: #FFFFFF;
+            font-size: clamp(32px, 5vw, 46px);
+            margin: 12px 0;
+        }
+
+        .profile-heading p {
+            color: #CDB9E5;
+        }
+
+        .profile-card {
+            background: rgba(42, 20, 69, 0.82);
+            border: 1px solid rgba(217, 185, 255, 0.25);
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 18px 55px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(16px);
+        }
+
+        .profile-section-title {
+            color: #E8C7FF;
+            font-size: 22px;
+            margin: 0 0 25px;
+        }
+
+        .profile-picture-area {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #D9B9FF;
+            box-shadow: 0 0 22px rgba(173, 122, 255, 0.3);
+        }
+
+        .profile-avatar-placeholder {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            color: #FFFFFF;
+            background: linear-gradient(135deg, #8138E8, #ED9DEB);
+        }
+
+        .profile-picture-area p {
+            color: #D9B9FF;
+            margin: 0 0 10px;
+        }
+
+        .profile-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .profile-field {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .profile-field.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .profile-field label {
+            color: #F0E5FF;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .profile-field input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(217, 185, 255, 0.35);
+            background: rgba(16, 7, 31, 0.65);
+            color: #FFFFFF !important;
+            -webkit-text-fill-color: #FFFFFF;
+            caret-color: #ED9DEB;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .profile-field input:focus {
+            border-color: #ED9DEB;
+            box-shadow: 0 0 0 3px rgba(237, 157, 235, 0.12);
+        }
+
+        .profile-field input::placeholder {
+            color: #BDA7D5;
+            -webkit-text-fill-color: #BDA7D5;
+        }
+
+        .profile-field input[type="file"] {
+            padding: 11px;
+            cursor: pointer;
+        }
+
+        .profile-field input[type="file"]::file-selector-button {
+            background: #8138E8;
+            color: #FFFFFF;
+            border: none;
+            padding: 9px 13px;
+            border-radius: 8px;
+            margin-right: 12px;
+            cursor: pointer;
+        }
+
+        .profile-divider {
+            height: 1px;
+            background: rgba(217, 185, 255, 0.2);
+            margin: 35px 0;
+        }
+
+        .resume-current {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 12px;
+            background: rgba(129, 56, 232, 0.15);
+            color: #E9D9FF;
+        }
+
+        .resume-current a {
+            color: #ED9DEB;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .resume-current a:hover {
+            text-decoration: underline;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 32px;
+        }
+
+        .profile-save,
+        .profile-cancel {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 14px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.25s ease;
+        }
+
+        .profile-save {
+            border: none;
+            color: #FFFFFF;
+            background: linear-gradient(110deg, #8138E8, #AD7AFF, #ED9DEB);
+        }
+
+        .profile-cancel {
+            color: #E9D9FF;
+            border: 1px solid rgba(217, 185, 255, 0.4);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .profile-save:hover,
+        .profile-cancel:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(129, 56, 232, 0.25);
+        }
+
+        .profile-flash {
+            padding: 13px 17px;
+            margin-bottom: 18px;
+            border-radius: 12px;
+            color: #FFFFFF;
+            background: rgba(129, 56, 232, 0.25);
+            border: 1px solid rgba(217, 185, 255, 0.3);
+        }
+
+        .profile-flash.error {
+            border-color: rgba(255, 120, 150, 0.5);
+            background: rgba(160, 40, 75, 0.2);
+        }
+
+        .profile-flash.success {
+            border-color: rgba(100, 230, 160, 0.5);
+            background: rgba(35, 130, 85, 0.2);
+        }
+
+        @media (max-width: 650px) {
+            .profile-card {
+                padding: 23px 18px;
+            }
+
+            .profile-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-field.full-width {
+                grid-column: auto;
+            }
+
+            .profile-actions {
+                flex-direction: column;
+            }
+
+            .profile-save,
+            .profile-cancel {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sparkles"></div>
+
+<nav class="navbar">
+    <a href="/" class="logo">✦ NEXZORA</a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="{{ url_for('dashboard.index') }}">Dashboard</a>
+        <a href="{{ url_for('auth.logout') }}">Logout</a>
+    </div>
+</nav>
+
+<main class="profile-page">
+
+    <header class="profile-heading">
+        <p class="section-tag">YOUR NEXZORA ACCOUNT</p>
+        <h1>My Profile</h1>
+        <p>Make your professional identity shine.</p>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="profile-flash {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <section class="profile-card">
+
+        <form action="{{ url_for('profile.edit_profile') }}"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <h2 class="profile-section-title">
+                ✦ Personal Information
+            </h2>
+
+            <div class="profile-picture-area">
+
+                {% if user.profile_image %}
+                    <img
+                        src="{{ url_for('static', filename=user.profile_image) }}"
+                        alt="Profile Picture"
+                        class="profile-avatar"
+                    >
+                {% else %}
+                    <div class="profile-avatar-placeholder">✦</div>
+                {% endif %}
+
+                <div class="profile-field">
+                    <label for="profile_image">Update Profile Picture</label>
+                    <input
+                        type="file"
+                        id="profile_image"
+                        name="profile_image"
+                        accept=".png,.jpg,.jpeg,.webp"
+                    >
+                    <p>PNG, JPG, JPEG or WEBP</p>
+                </div>
+
+            </div>
+
+            <div class="profile-form-grid">
+
+                <div class="profile-field">
+                    <label for="name">Full Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        value="{{ user.name }}"
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </div>
+
+                <div class="profile-field">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ user.email }}"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="profile-field">
+                    <label for="phone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        value="{{ user.phone or '' }}"
+                        placeholder="Enter your phone number"
+                    >
+                </div>
+
+                <div class="profile-field">
+                    <label for="location">Location</label>
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        value="{{ user.location or '' }}"
+                        placeholder="Enter your city"
+                    >
+                </div>
+
+            </div>
+
+            <div class="profile-divider"></div>
+
+            <h2 class="profile-section-title">
+                ✦ Professional Documents
+            </h2>
+
+            <div class="profile-form-grid">
+
+                <div class="profile-field full-width">
+                    <label for="resume">Upload Your Resume</label>
+                    <input
+                        type="file"
+                        id="resume"
+                        name="resume"
+                        accept=".pdf,.doc,.docx"
+                    >
+
+                    {% if user.resume %}
+                        <div class="resume-current">
+                            <span>📄 Current resume: </span>
+                            <a
+                                href="{{ url_for('static', filename=user.resume) }}"
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                View Resume ↗
+                            </a>
+                        </div>
+                    {% else %}
+                        <div class="resume-current">
+                            No resume uploaded yet.
+                        </div>
+                    {% endif %}
+                </div>
+
+            </div>
+
+            <div class="profile-actions">
+
+                <button type="submit" class="profile-save">
+                    Save Profile Changes →
+                </button>
+
+                <a href="{{ url_for('dashboard.index') }}"
+                   class="profile-cancel">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <h2>✦ NEXZORA</h2>
+    <p>Your Potential. Your Future.</p>
+    <p>© 2026 NEXZORA. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
